@@ -5,7 +5,6 @@ import { withAuth, ROLES } from "@/lib/auth";
 export const dynamic = "force-dynamic";
 const HURL_PID = "4d02d2398e5988364b8f5b25c0be2fb3";
 
-// Required resource categories from source (PROPOSED — no evidence of appointment)
 const REQUIRED = [
   { category: "Human resources", role: "BIM Lead / Project Director", discipline: "BIM", status: "UNASSIGNED" },
   { category: "Human resources", role: "BIM Coordinator", discipline: "BIM", status: "UNASSIGNED" },
@@ -19,19 +18,21 @@ const REQUIRED = [
 ];
 
 const GET = withAuth(async () => {
-  const [assignments, allocations] = await Promise.all([
-    prisma.projectAssignment.findMany({ where: { projectId: HURL_PID }, include: { user: { select: { name: true, email: true } } } }),
-    prisma.resourceAllocation.findMany({ where: { projectId: HURL_PID }, include: { user: { select: { name: true } } } }),
-  ]);
-
-  return NextResponse.json({
-    confirmedAssignments: assignments.length,
-    allocations: allocations.length,
-    required,
-    byStatus: REQUIRED.reduce((a, r) => { a[r.status] = (a[r.status] || 0) + 1; return a; }, {}),
-    note: "No staff invented. No licence confirmed. Navisworks Manage remains UNAVAILABLE (A-07). No capacity calculated from missing data.",
-    traceability: "Requirements mapped to MIDP deliverables D-01..D-14 and TIDP disciplines.",
-  });
+  try {
+    const assignments = await prisma.projectAssignment.count({ where: { projectId: HURL_PID } });
+    const allocations = await prisma.resourceAllocation.count({ where: { projectId: HURL_PID } });
+    const byStatus = REQUIRED.reduce((a, r) => { a[r.status] = (a[r.status] || 0) + 1; return a; }, {});
+    return NextResponse.json({
+      confirmedAssignments: assignments,
+      allocations,
+      required: REQUIRED,
+      byStatus,
+      note: "No staff invented. No licence confirmed. Navisworks Manage UNAVAILABLE (A-07). No capacity calculated.",
+      traceability: "Requirements mapped to MIDP D-01..D-14 and TIDP disciplines.",
+    });
+  } catch (e) {
+    return NextResponse.json({ error: String(e?.message || e) }, { status: 500 });
+  }
 }, ROLES.DIRECTOR, ROLES.MEMBER);
 
 export { GET };
