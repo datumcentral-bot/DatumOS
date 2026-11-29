@@ -44,7 +44,7 @@ const PATCH = withAuth(async (req, ctx, session) => {
 
     await prisma.deliverable.update({ where: { id }, data: { status: action, description: evidence ? `${item.description}\n\n[${action}] ${evidence}` : item.description } });
     await prisma.activityLog.create({
-      data: { userId: session?.user?.id, actor: session?.user?.name || session?.user?.email, action: "HANDOVER_TRANSITION", entity: "Deliverable", entityId: id, details: `${item.status} -> ${action}`, summary: `${item.title}: ${item.status} -> ${action}`, portal: session?.user?.role },
+      data: { userId: null, actor: session?.user?.name || session?.user?.email, action: "HANDOVER_TRANSITION", entity: "Deliverable", entityId: id, details: `${item.status} -> ${action}`, summary: `${item.title}: ${item.status} -> ${action}`, portal: session?.user?.role },
     });
     return NextResponse.json({ ok: true, id, from: item.status, to: action });
   } catch (e) {

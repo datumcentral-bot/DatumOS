@@ -47,7 +47,7 @@ const PATCH = withAuth(async (req, ctx, session) => {
 
     await prisma.$executeRawUnsafe(`UPDATE "Document" SET "cdeState" = $1 WHERE id = $2`, target, id);
     await prisma.activityLog.create({
-      data: { userId: session?.user?.id, actor: session?.user?.name || session?.user?.email, action: "CDE_TRANSITION", entity: "Document", entityId: id, details: `${current} -> ${action}`, summary: `${doc.fileName}: ${current} -> ${action}`, portal: "DIRECTOR" },
+      data: { userId: null, actor: session?.user?.name || session?.user?.email, action: "CDE_TRANSITION", entity: "Document", entityId: id, details: `${current} -> ${action}`, summary: `${doc.fileName}: ${current} -> ${action}`, portal: "DIRECTOR" },
     });
 
     return NextResponse.json({ ok: true, id, from: current, to: action, newState: target });
