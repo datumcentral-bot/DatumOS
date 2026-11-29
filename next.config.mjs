@@ -35,6 +35,43 @@ const nextConfig = {
     workerThreads: false,
     cpus: 1,
   },
+  // ── BATCH 13: SECURITY HEADERS ──────────────────────────────────────────
+  // CSP is REPORT-ONLY (non-blocking) so existing functionality is preserved.
+  // Promote to enforced only after browser evidence shows no violations.
+  async headers() {
+    const isProdHttps = process.env.VERCEL === "1" && process.env.NODE_ENV === "production";
+
+    const csp = [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline'",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' data: https://fonts.gstatic.com",
+      "img-src 'self' data: blob: https:",
+      "connect-src 'self' https://api.openai.com https://connect.trimble.com https://hooks.zapier.com https://www.googleapis.com ws: wss:",
+      "frame-src 'self' https://*.livekit.cloud https://livekit.com",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'self'",
+    ].join("; ");
+
+    const base = [
+      { key: "Content-Security-Policy-Report-Only", value: csp },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=()" },
+    ];
+
+    if (isProdHttps) {
+      base.push({
+        key: "Strict-Transport-Security",
+        value: "max-age=63072000; includeSubDomains",
+      });
+    }
+
+    return [{ source: "/:path*", headers: base }];
+  },
   webpack(config) {
     if (process.platform === "win32") {
       // Narrow guard (2026-09-28). The two replacement rules this replaces were
