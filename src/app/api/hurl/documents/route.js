@@ -12,13 +12,17 @@ const VALID_TRANSITIONS = {
 };
 
 const GET = withAuth(async () => {
-  const docs = await prisma.document.findMany({
-    where: { projectId: HURL_PID },
-    select: { id: true, fileName: true, discipline: true, docType: true, revision: true, status: true, cdeState: true, suitability: true, clientVisible: true, updatedAt: true },
-    orderBy: { fileName: "asc" },
-    take: 300,
-  });
-  return NextResponse.json({ total: docs.length, documents: docs, transitions: VALID_TRANSITIONS });
+  try {
+    const docs = await prisma.document.findMany({
+      where: { projectId: HURL_PID },
+      select: { id: true, fileName: true, discipline: true, docType: true, revision: true, status: true, cdeState: true, suitability: true, clientVisible: true, updatedAt: true },
+      orderBy: { fileName: "asc" },
+      take: 300,
+    });
+    return NextResponse.json({ total: docs.length, documents: docs, transitions: VALID_TRANSITIONS });
+  } catch (e) {
+    return NextResponse.json({ error: String(e?.message || e) }, { status: 500 });
+  }
 }, ROLES.DIRECTOR, ROLES.MEMBER, ROLES.CLIENT);
 
 const PATCH = withAuth(async (req, session) => {
