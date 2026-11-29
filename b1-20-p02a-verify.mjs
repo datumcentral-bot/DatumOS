@@ -1,0 +1,13 @@
+import { Client } from "pg";
+const c = new Client({ connectionString: "postgresql://neondb_owner:npg_cvU8zG1HKaCg@ep-silent-morning-b81s4sx7-pooler.c-14.us-east-1.aws.neon.tech/neondb?channel_binding=require&sslmode=require" });
+await c.connect();
+const PID="4d02d2398e5988364b8f5b25c0be2fb3";
+const d = await c.query(`SELECT discipline, COUNT(*) n FROM "Document" WHERE "projectId"=$1 GROUP BY discipline ORDER BY n DESC`,[PID]);
+console.log("BY DISCIPLINE:"); d.rows.forEach(r=>console.log(` ${r.discipline.padEnd(20)} ${r.n}`));
+const t = await c.query(`SELECT "docType", COUNT(*) n FROM "Document" WHERE "projectId"=$1 GROUP BY "docType" ORDER BY n DESC`,[PID]);
+console.log("\nBY TYPE:"); t.rows.forEach(r=>console.log(` ${r.docType.padEnd(12)} ${r.n}`));
+const s = await c.query(`SELECT status,"cdeState",COUNT(*) n FROM "Document" WHERE "projectId"=$1 GROUP BY status,"cdeState"`,[PID]);
+console.log("\nSTATUS:", s.rows.map(r=>`${r.status}/${r.cdeState}=${r.n}`).join(", "));
+const sz = await c.query(`SELECT SUM("fileSizeKb") kb FROM "Document" WHERE "projectId"=$1`,[PID]);
+console.log("TOTAL KB:", sz.rows[0].kb);
+await c.end();
