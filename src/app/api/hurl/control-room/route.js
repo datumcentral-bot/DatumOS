@@ -24,8 +24,29 @@ const GET = withAuth(async () => {
   const docTotal = docs.reduce((a, d) => a + d._count._all, 0);
   const parents = tasks.filter(t => !t.parentId).length;
 
+  const pendingInputs = [
+    { ref: "A-01", item: "Approved project boundary / georeferenced extents", status: "AWAITING_CLIENT_INPUT", impact: "Cannot fix modelling extents" },
+    { ref: "A-02", item: "Survey units confirmation (FEET vs metric)", status: "AWAITING_CLIENT_INPUT", impact: "Model scale risk" },
+    { ref: "A-03", item: "Coordinate system & vertical datum", status: "AWAITING_CLIENT_INPUT", impact: "Cannot georeference" },
+    { ref: "A-04", item: "Stormwater as 6th network confirmation", status: "AWAITING_CLIENT_INPUT", impact: "Scope ambiguity" },
+    { ref: "A-05", item: "Element-level LOD/LOI requirements", status: "PROPOSED", impact: "Deliverable spec provisional" },
+    { ref: "A-06", item: "As-built / field verification evidence", status: "AWAITING_CONSTRUCTION_EVIDENCE", impact: "As-built BLOCKED" },
+    { ref: "A-07", item: "Navisworks Manage licence", status: "UNAVAILABLE", impact: "Clash capability limited" },
+    { ref: "A-08", item: "Utility clearance criteria", status: "AWAITING_CLIENT_INPUT", impact: "Clash = geometric only" },
+    { ref: "M-01", item: "Revit / IFC / NWC model files", status: "AWAITING_CLIENT_INPUT", impact: "Federation & clash BLOCKED" },
+  ];
+
   return NextResponse.json({
     project: project ? { id: project.id, code: project.code, name: project.name, status: project.status, client: project.client?.companyName, budget: project.budget, currency: "PKR" } : null,
+    pendingInputs,
+    dailyMonitoring: {
+      openCoordination: (await prisma.coordinationItem.count({ where: { projectId: HURL_PID, status: "OPEN" } })),
+      pendingQa: (await prisma.bimVerifyCheck.count({ where: { projectId: HURL_PID, status: "PENDING" } })),
+      models: (await prisma.modelProduction.count({ where: { projectId: HURL_PID } })),
+      invoices: (await prisma.invoice.count({ where: { projectId: HURL_PID } })),
+      clientAccepted: (await prisma.deliverable.count({ where: { projectId: HURL_PID, status: "CLIENT_ACCEPTED" } })),
+      generatedAt: new Date().toISOString(),
+    },
     documents: { total: docTotal, byDiscipline: docs.map(d => ({ discipline: d.discipline, count: d._count._all })) },
     drawings: { total: dwgCount, approved: 0 },
     engineering: { disciplines: tidpCount, submitted: 0, accepted: 0 },

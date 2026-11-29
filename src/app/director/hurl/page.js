@@ -74,6 +74,31 @@ export default function HurlControlRoomPage() {
         </div>
       </div>
 
+      {!!d.pendingInputs?.length && (
+        <div style={{ border: "1px solid rgba(139,105,20,0.4)", borderRadius: 4, padding: 12 }}>
+          <div style={{ color: "#c8a84b", fontWeight: 700, marginBottom: 8 }}>⚠ PENDING CLIENT INPUTS ({d.pendingInputs.length})</div>
+          <MilTable
+            columns={[
+              { key: "ref", label: "REF" },
+              { key: "item", label: "REQUIRED INPUT" },
+              { key: "status", label: "STATUS", render: v => <MilBadge status="WARNING" label={v} /> },
+              { key: "impact", label: "IMPACT" },
+            ]}
+            data={d.pendingInputs}
+            emptyMsg="None"
+          />
+        </div>
+      )}
+
+      {d.dailyMonitoring && (
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(160px,1fr))", gap: 10 }}>
+          <StatCard label="Open Coordination" value={d.dailyMonitoring.openCoordination} color="#c8a84b" />
+          <StatCard label="Pending QA" value={d.dailyMonitoring.pendingQa} color="#8b6914" />
+          <StatCard label="Models" value={d.dailyMonitoring.models} color="#234b84" sub="awaiting client" />
+          <StatCard label="Client Accepted" value={d.dailyMonitoring.clientAccepted} color="#4a7c59" sub="none" />
+        </div>
+      )}
+
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <MilBtn variant="secondary" onClick={() => window.location.href = "/director/bim/eir"}>EIR</MilBtn>
         <MilBtn variant="secondary" onClick={() => window.location.href = "/director/bim/bep"}>BEP</MilBtn>
