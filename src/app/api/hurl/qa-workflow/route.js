@@ -44,7 +44,7 @@ const PATCH = withAuth(async (req, ctx, session) => {
       data: { status, result: result ?? check.result, notes: notes ?? check.notes, checkedBy: session.user.name || session.user.email, checkedAt: new Date(), updatedAt: new Date() },
     });
     await prisma.activityLog.create({
-      data: { userId: session.user.id, actor: session.user.name || session.user.email, action: "QA_TRANSITION", entity: "BimVerifyCheck", entityId: id, details: `${check.status} -> ${status}`, summary: `${check.checkItem}: ${check.status} -> ${status}`, portal: "DIRECTOR" },
+      data: { userId: null, actor: session.user.name || session.user.email, action: "QA_TRANSITION", entity: "BimVerifyCheck", entityId: id, details: `${check.status} -> ${status}`, summary: `${check.checkItem}: ${check.status} -> ${status}`, portal: "DIRECTOR" },
     });
     return NextResponse.json({ ok: true, id, from: check.status, to: status });
   } catch (e) {
