@@ -16,7 +16,7 @@ const GET = withAuth(async () => {
   });
 }, ROLES.DIRECTOR, ROLES.MEMBER, ROLES.CLIENT);
 
-const PATCH = withAuth(async (req, session) => {
+const PATCH = withAuth(async (req, ctx, session) => {
   try {
     const { id, action, evidence } = await req.json();
     if (!id || !action) return NextResponse.json({ error: "id and action required" }, { status: 400 });

@@ -23,7 +23,7 @@ const GET = withAuth(async () => {
   }
 }, ROLES.DIRECTOR, ROLES.MEMBER, ROLES.CLIENT);
 
-const PATCH = withAuth(async (req, session) => {
+const PATCH = withAuth(async (req, ctx, session) => {
   try {
     const body = await req.json();
     const { id, action } = body;

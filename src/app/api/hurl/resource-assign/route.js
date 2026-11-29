@@ -17,7 +17,7 @@ const GET = withAuth(async () => {
   });
 }, ROLES.DIRECTOR, ROLES.MEMBER);
 
-const POST = withAuth(async (req, session) => {
+const POST = withAuth(async (req, ctx, session) => {
   try {
     const { userId, role, isLead, weekStart, hours, notes } = await req.json();
     if (!userId) return NextResponse.json({ error: "userId required" }, { status: 400 });

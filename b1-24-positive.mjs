@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-const BASE='https://datumos-nfdh9lncp-datumcentral-bots-projects.vercel.app';
+const BASE='https://datumos-65hd522ji-datumcentral-bots-projects.vercel.app';
 const BYPASS='HPmsW1S9CkVcJwKqhiFvbGMnEBAp820f';
 const DOC='678b1562cfbcaaeb356927bbab32fdc9';
 const QA='6c9e00bf4975ec2c08dbdd90f732f7aa';
