@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-const BASE='https://datumos-6cjmxja8p-datumcentral-bots-projects.vercel.app';
+const BASE='https://datumos-bi0r0noz8-datumcentral-bots-projects.vercel.app';
 const BYPASS='HPmsW1S9CkVcJwKqhiFvbGMnEBAp820f';
 const EMAIL='director@datumbim.com', PASS='Asadasad12345*';
 const b=await chromium.launch({headless:true,args:['--disable-blink-features=AutomationControlled'],ignoreDefaultArgs:['--enable-automation']});
