@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-const BASE='https://datumos-lkyvp2hv7-datumcentral-bots-projects.vercel.app';
+const BASE='https://datumos-fu1w3l9nv-datumcentral-bots-projects.vercel.app';
 const BYPASS='HPmsW1S9CkVcJwKqhiFvbGMnEBAp820f';
 const ROLES=[
   {n:'DIRECTOR',e:'director@datumbim.com',p:'Asadasad12345*'},
