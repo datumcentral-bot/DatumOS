@@ -34,17 +34,17 @@ const PATCH = withAuth(async (req, session) => {
     if (!allowed.includes(action)) return NextResponse.json({ error: "INVALID_TRANSITION", from: item.status, allowed }, { status: 409 });
 
     // Only DIRECTOR can submit to client; only CLIENT role can accept
-    if (action === "SUBMITTED_TO_CLIENT" && session.user.role !== ROLES.DIRECTOR) {
+    if (action === "SUBMITTED_TO_CLIENT" && session?.user?.role !== ROLES.DIRECTOR) {
       return NextResponse.json({ error: "FORBIDDEN_SUBMIT_DIRECTOR_ONLY" }, { status: 403 });
     }
     if (action === "CLIENT_ACCEPTED") {
-      if (session.user.role !== ROLES.CLIENT) return NextResponse.json({ error: "FORBIDDEN_CLIENT_ONLY" }, { status: 403 });
+      if (session?.user?.role !== ROLES.CLIENT) return NextResponse.json({ error: "FORBIDDEN_CLIENT_ONLY" }, { status: 403 });
       if (!evidence) return NextResponse.json({ error: "CLIENT_ACCEPTANCE_EVIDENCE_REQUIRED" }, { status: 400 });
     }
 
     await prisma.deliverable.update({ where: { id }, data: { status: action, description: evidence ? `${item.description}\n\n[${action}] ${evidence}` : item.description } });
     await prisma.activityLog.create({
-      data: { userId: session.user.id, actor: session.user.name || session.user.email, action: "HANDOVER_TRANSITION", entity: "Deliverable", entityId: id, details: `${item.status} -> ${action}`, summary: `${item.title}: ${item.status} -> ${action}`, portal: session.user.role },
+      data: { userId: session?.user?.id, actor: session?.user?.name || session?.user?.email, action: "HANDOVER_TRANSITION", entity: "Deliverable", entityId: id, details: `${item.status} -> ${action}`, summary: `${item.title}: ${item.status} -> ${action}`, portal: session?.user?.role },
     });
     return NextResponse.json({ ok: true, id, from: item.status, to: action });
   } catch (e) {

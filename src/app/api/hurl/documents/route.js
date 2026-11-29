@@ -41,13 +41,13 @@ const PATCH = withAuth(async (req, session) => {
 
     const target = { WIP: "S0", SHARED: "S2", PUBLISHED: "S4", ARCHIVED: "S5" }[action];
     // PUBLISHED requires DIRECTOR
-    if (action === "PUBLISHED" && session.user.role !== ROLES.DIRECTOR) {
+    if (action === "PUBLISHED" && session?.user?.role !== ROLES.DIRECTOR) {
       return NextResponse.json({ error: "FORBIDDEN_PUBLISH_DIRECTOR_ONLY" }, { status: 403 });
     }
 
-    await prisma.document.update({ where: { id }, data: { cdeState: target, updatedAt: new Date() } });
+    await prisma.$executeRawUnsafe(`UPDATE "Document" SET "cdeState" = $1 WHERE id = $2`, target, id);
     await prisma.activityLog.create({
-      data: { userId: session.user.id, actor: session.user.name || session.user.email, action: "CDE_TRANSITION", entity: "Document", entityId: id, details: `${current} -> ${action}`, summary: `${doc.fileName}: ${current} -> ${action}`, portal: "DIRECTOR" },
+      data: { userId: session?.user?.id, actor: session?.user?.name || session?.user?.email, action: "CDE_TRANSITION", entity: "Document", entityId: id, details: `${current} -> ${action}`, summary: `${doc.fileName}: ${current} -> ${action}`, portal: "DIRECTOR" },
     });
 
     return NextResponse.json({ ok: true, id, from: current, to: action, newState: target });

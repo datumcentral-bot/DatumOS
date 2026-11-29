@@ -31,7 +31,7 @@ const PATCH = withAuth(async (req, session) => {
     if (!allowed.includes(status)) return NextResponse.json({ error: "INVALID_TRANSITION", from: check.status, allowed }, { status: 409 });
 
     // PASS requires DIRECTOR
-    if (status === "PASS" && session.user.role !== ROLES.DIRECTOR) {
+    if (status === "PASS" && session?.user?.role !== ROLES.DIRECTOR) {
       return NextResponse.json({ error: "FORBIDDEN_PASS_DIRECTOR_ONLY" }, { status: 403 });
     }
     // PASS requires evidence note
