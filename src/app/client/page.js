@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
+import { PageHeader, StatCard } from "@/lib/mil";
 
 const HEALTH_COLORS = { GREEN: "#28a745", AMBER: "#ffb100", RED: "#ff3b30" };
 const STATUS_COLORS = {
@@ -32,33 +33,23 @@ export default function ClientDashboard() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-      {/* Header */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingBottom: "1rem", borderBottom: "1px solid rgba(76,201,240,0.15)" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-          <div style={{ width: 40, height: 40, borderRadius: 4, background: "rgba(76,201,240,0.12)", border: "1px solid rgba(76,201,240,0.3)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.2rem", color: "#4cc9f0" }}>⬡</div>
-          <div>
-            <h1 style={{ fontFamily: "'Orbitron', sans-serif", fontSize: "0.95rem", fontWeight: 700, color: "#fff", letterSpacing: "2px", textTransform: "uppercase" }}>Client Dashboard</h1>
-            <p style={{ fontSize: "0.75rem", color: "#94a3b8", marginTop: 2 }}>Welcome, {session?.user?.name || "Client"} — Project Overview</p>
-          </div>
-        </div>
-        <div style={{ fontFamily: "'Orbitron', sans-serif", fontSize: "0.65rem", color: "#4cc9f0", letterSpacing: "1px", background: "rgba(76,201,240,0.1)", border: "1px solid rgba(76,201,240,0.2)", padding: "0.4rem 0.8rem", borderRadius: 2 }}>
-          ISO 19650 COMPLIANT
-        </div>
-      </div>
+      {/* Header — DATUM PageHeader */}
+      <PageHeader
+        icon="⬡"
+        title="CLIENT DASHBOARD"
+        subtitle={`Welcome, ${session?.user?.name || "Client"} — Project Overview`}
+        status="ACTIVE"
+      />
 
-      {/* Stats */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1rem" }}>
+      {/* Stats — DATUM StatCard */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: "1rem" }}>
         {[
           { label: "YOUR PROJECTS", value: projects.length, color: "#4cc9f0" },
           { label: "ACTIVE", value: activeProjects.length, color: "#6b8e23" },
           { label: "MILESTONES", value: totalMilestones, color: "#c19749" },
           { label: "COMPLETED", value: completedMilestones, color: "#28a745" },
         ].map(s => (
-          <div key={s.label} style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(76,201,240,0.1)", borderRadius: 4, padding: "1rem", position: "relative" }}>
-            <div style={{ position: "absolute", top: 0, left: 0, width: 8, height: 8, borderTop: `1px solid ${s.color}`, borderLeft: `1px solid ${s.color}`, opacity: 0.6 }} />
-            <p style={{ fontFamily: "'Orbitron', sans-serif", fontSize: "0.5rem", color: "#94a3b8", letterSpacing: "2px", textTransform: "uppercase", marginBottom: 4 }}>{s.label}</p>
-            <p style={{ fontFamily: "'Orbitron', sans-serif", fontSize: "1.4rem", fontWeight: 700, color: s.color }}>{loading ? "—" : s.value}</p>
-          </div>
+          <StatCard key={s.label} label={s.label} value={loading ? "—" : s.value} color={s.color} />
         ))}
       </div>
 

@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
+import { PageHeader, StatCard, MilBtn } from "@/lib/mil";
 import { useSession } from "next-auth/react";
 import { useSocket } from "@/lib/useSocket";
 
@@ -179,29 +180,26 @@ export default function SalesPoolPage() {
     <div style={{ fontFamily: MIL.font, color: MIL.text }}>
       {toast && <Toast msg={toast} onClose={() => setToast(null)} />}
 
-      {/* Header */}
-      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 24 }}>
-        <div style={{ fontFamily: MIL.head, fontSize: "1.4rem", color: MIL.gold, letterSpacing: 3 }}>◈ SALES POOL</div>
-        <div style={{ marginLeft: "auto", display: "flex", gap: 8 }}>
-          <button onClick={scoreAllLeads} style={{ background: "rgba(74,158,255,0.1)", border: "1px solid rgba(74,158,255,0.3)", borderRadius: 3, color: "#4a9eff", padding: "6px 14px", fontFamily: MIL.head, fontSize: "0.55rem", cursor: "pointer", letterSpacing: 1 }}>
-            🤖 SCORE ALL ({scoredCount}/{enriched.length})
-          </button>
-          <button onClick={() => setShowModal(true)} style={{ background: MIL.gold, border: "none", borderRadius: 3, color: "#000", padding: "6px 14px", fontFamily: MIL.head, fontSize: "0.6rem", cursor: "pointer", letterSpacing: 1 }}>+ NEW PROSPECT</button>
-        </div>
-      </div>
+      {/* Header — DATUM PageHeader */}
+      <PageHeader
+        icon="◈"
+        title="SALES POOL"
+        subtitle="Prospect discovery & qualification workspace"
+        actions={<>
+          <MilBtn variant="info" onClick={scoreAllLeads}>🤖 SCORE ALL ({scoredCount}/{enriched.length})</MilBtn>
+          <MilBtn onClick={() => setShowModal(true)}>+ NEW PROSPECT</MilBtn>
+        </>}
+      />
 
-      {/* Stats */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10, marginBottom: 16 }}>
+      {/* Stats — DATUM StatCard */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: 10, marginBottom: 16 }}>
         {[
           { label: "TOTAL PIPELINE", value: `PKR ${(totalValue / 1000).toFixed(0)}K`, color: MIL.text },
           { label: "WEIGHTED VALUE", value: `PKR ${(weightedPipeline / 1000).toFixed(0)}K`, color: MIL.gold },
           { label: "WIN RATE", value: `${winRate}%`, color: MIL.green },
           { label: "AVG DEAL SIZE", value: `PKR ${(avgDealSize / 1000).toFixed(0)}K`, color: "#60a5fa" },
         ].map(s => (
-          <div key={s.label} style={{ background: MIL.panel, border: `1px solid ${MIL.border}`, borderRadius: 4, padding: "10px 12px", textAlign: "center" }}>
-            <div style={{ fontFamily: MIL.head, fontSize: "0.45rem", color: MIL.dim, letterSpacing: 1.5, marginBottom: 4 }}>{s.label}</div>
-            <div style={{ fontFamily: MIL.head, fontSize: "1.1rem", color: s.color }}>{s.value}</div>
-          </div>
+          <StatCard key={s.label} label={s.label} value={s.value} color={s.color} />
         ))}
       </div>
 

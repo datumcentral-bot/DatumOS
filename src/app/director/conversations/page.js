@@ -121,8 +121,8 @@ export default function ConversationsPage() {
       <div style={{ width: 320, borderRight: '1px solid rgba(74,158,255,0.2)', display: 'flex', flexDirection: 'column', background: 'var(--bg-panel)' }}>
         <div style={{ padding: '16px', borderBottom: '1px solid rgba(74,158,255,0.15)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-            <h2 style={{ fontFamily: 'Orbitron', fontSize: 14, color: 'var(--primary-bright)', margin: 0 }}>
-              UNIFIED INBOX
+            <h2 style={{ fontFamily: 'var(--datum-font-heading, Orbitron)', fontSize: 14, color: 'var(--datum-gold, var(--primary-bright))', margin: 0, letterSpacing: 2 }}>
+              ✉ UNIFIED INBOX
             </h2>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               {totalUnread > 0 && (

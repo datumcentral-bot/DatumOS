@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { PageHeader, MilBtn } from "@/lib/mil";
 
 function Toast({ msg, onClose }) {
   useEffect(() => { const t = setTimeout(onClose, 2500); return () => clearTimeout(t); }, [onClose]);
@@ -74,15 +75,12 @@ export default function SettingsPage() {
     <div style={{ fontFamily:"'Rajdhani',sans-serif", color:"#f0f2f5" }}>
       {toast && <Toast msg={toast} onClose={() => setToast(null)} />}
 
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:"1.5rem" }}>
-        <div>
-          <h1 style={{ fontFamily:"'Orbitron',sans-serif", fontSize:"1.1rem", color:"#fff", letterSpacing:"3px", margin:0 }}>⚙ SYSTEM SETTINGS</h1>
-          <p style={{ color:"#4d584d", fontSize:"0.8rem", margin:"0.25rem 0 0" }}>Company profile, BIM standards, and system configuration</p>
-        </div>
-        <button onClick={save} disabled={saving} style={{ ...S.btn(), background:"rgba(107,142,35,0.2)", opacity: saving ? 0.6 : 1 }}>
-          {saving ? "SAVING..." : "💾 SAVE SETTINGS"}
-        </button>
-      </div>
+      <PageHeader
+        icon="⚙"
+        title="SYSTEM SETTINGS"
+        subtitle="Company profile, BIM standards, and system configuration"
+        actions={<MilBtn onClick={save} disabled={saving} loading={saving}>💾 SAVE SETTINGS</MilBtn>}
+      />
 
       {/* Tabs */}
       <div style={{ display:"flex", gap:"0.5rem", marginBottom:"1.5rem", borderBottom:"1px solid rgba(107,142,35,0.15)", paddingBottom:"0.75rem" }}>

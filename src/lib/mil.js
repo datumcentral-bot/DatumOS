@@ -5,6 +5,58 @@
 // ============================================================================
 import { useState, useEffect, useCallback, useRef } from 'react'
 
+// ─── DATUM DESIGN TOKENS (Batch 1 — additive, non-breaking) ──────────────────
+// Central source of truth for brand values already used inline across the app.
+// Mirrored in globals.css as CSS custom properties. Do not change values here
+// without updating globals.css to match.
+export const TOKENS = {
+  color: {
+    bg: '#1a1f14',
+    bgDeep: '#0d1108',
+    surface: '#1a1f14',
+    surfaceHover: '#1e2418',
+    border: '#2a3020',
+    primary: '#4a7c59',
+    primaryDim: '#556b2f',
+    primaryBright: '#a2d033',
+    gold: '#c8a84b',
+    goldBright: '#d4a853',
+    text: '#e8d5a3',
+    textDim: '#a0a090',
+    textMuted: '#6a7a60',
+    textFaint: '#4a5a40',
+    danger: '#8b1a1a',
+    dangerBright: '#c0392b',
+    warning: '#8b6914',
+    info: '#234b84',
+    success: '#4a7c59',
+  },
+  font: {
+    heading: 'Orbitron, sans-serif',
+    body: 'Rajdhani, sans-serif',
+    data: 'Inter, sans-serif',
+  },
+  size: {
+    xs: 11, sm: 12, md: 13, base: 14, lg: 16, xl: 20, xxl: 24, display: 32,
+  },
+  weight: { regular: 500, semibold: 600, bold: 700, black: 800 },
+  lineHeight: { tight: 1.2, normal: 1.5, relaxed: 1.8 },
+  space: { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 },
+  radius: { sm: 2, md: 4, lg: 6, pill: 999 },
+  border: { thin: '1px solid', thick: '2px solid' },
+  shadow: {
+    sm: '0 2px 8px rgba(0,0,0,0.3)',
+    md: '0 4px 12px rgba(0,0,0,0.5)',
+    lg: '0 8px 32px rgba(0,0,0,0.4)',
+    glow: '0 0 12px rgba(74,124,89,0.4)',
+  },
+  transition: { fast: '0.15s ease', base: '0.2s ease', slow: '0.3s ease', width: '0.5s ease' },
+  z: { base: 0, dropdown: 1000, modal: 7000, confirm: 8000, toast: 9999 },
+}
+
+export const COLORS = TOKENS.color
+export const FONTS = TOKENS.font
+
 // ─── TOAST SYSTEM ────────────────────────────────────────────────────────────
 let _toastFn = null
 export function setToastFn(fn) { _toastFn = fn }
@@ -167,21 +219,21 @@ export function MilTable({ columns, data, onEdit, onDelete, loading, emptyMsg = 
   return (
     <>
       <ConfirmDialog open={!!deleteId} title="DELETE RECORD" message="This action cannot be undone. Confirm deletion?" onConfirm={() => { onDelete(deleteId); setDeleteId(null) }} onCancel={() => setDeleteId(null)} />
-      <div style={{ overflowX: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'Rajdhani, sans-serif' }}>
+      <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: TOKENS.font.body, minWidth: 480 }}>
           <thead>
-            <tr style={{ borderBottom: '1px solid #2a3020' }}>
-              {allCols.map(c => <th key={c.key} style={{ padding: '10px 12px', textAlign: 'left', color: '#6a7a60', fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{c.label}</th>)}
+            <tr style={{ borderBottom: `1px solid ${TOKENS.color.border}` }}>
+              {allCols.map(c => <th key={c.key} scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: TOKENS.color.textMuted, fontSize: TOKENS.size.xs, fontWeight: TOKENS.weight.bold, letterSpacing: 1, textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{c.label}</th>)}
             </tr>
           </thead>
           <tbody>
             {loading ? (
               <tr><td colSpan={allCols.length}><MilSpinner /></td></tr>
             ) : data.length === 0 ? (
-              <tr><td colSpan={allCols.length} style={{ padding: 32, textAlign: 'center', color: '#4a5a40', fontStyle: 'italic' }}>{emptyMsg}</td></tr>
+              <tr><td colSpan={allCols.length} style={{ padding: 32, textAlign: 'center', color: TOKENS.color.textFaint, fontStyle: 'italic' }}>{emptyMsg}</td></tr>
             ) : data.map((row, i) => (
-              <tr key={row.id || i} style={{ borderBottom: '1px solid #1a1f14', transition: 'background 0.15s' }} onMouseEnter={e => e.currentTarget.style.background = '#1e2418'} onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
-                {allCols.map(c => <td key={c.key} style={{ padding: '10px 12px', color: '#c8c8b0', fontSize: 13, verticalAlign: 'middle' }}>{c.render ? c.render(row[c.key], row) : (row[c.key] ?? '—')}</td>)}
+              <tr key={row.id || i} style={{ borderBottom: `1px solid ${TOKENS.color.bg}`, transition: `background ${TOKENS.transition.fast}` }} onMouseEnter={e => e.currentTarget.style.background = TOKENS.color.surfaceHover} onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                {allCols.map(c => <td key={c.key} style={{ padding: '10px 12px', color: '#c8c8b0', fontSize: TOKENS.size.md, verticalAlign: 'middle' }}>{c.render ? c.render(row[c.key], row) : (row[c.key] ?? '—')}</td>)}
               </tr>
             ))}
           </tbody>
@@ -286,40 +338,95 @@ export function MilSearchBar({ value, onChange, placeholder = 'Search...' }) {
 }
 
 // ─── PAGE HEADER ──────────────────────────────────────────────────────────────
-export function PageHeader({ title, subtitle, actions }) {
+export function PageHeader({ title, subtitle, actions, icon, breadcrumbs, status }) {
+  const T = TOKENS.color
   return (
-    <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
-      <div>
-        <h1 style={{ fontFamily: 'Orbitron, sans-serif', color: '#c8a84b', fontSize: 20, margin: 0, letterSpacing: 2 }}>{title}</h1>
-        {subtitle && <div style={{ fontFamily: 'Rajdhani, sans-serif', color: '#6a7a60', fontSize: 13, marginTop: 4 }}>{subtitle}</div>}
+    <div style={{ marginBottom: TOKENS.space.xl }}>
+      {breadcrumbs && breadcrumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
+          {breadcrumbs.map((b, i) => (
+            <span key={i} style={{ fontFamily: TOKENS.font.body, fontSize: TOKENS.size.xs, color: T.textMuted }}>
+              {i > 0 && <span style={{ margin: '0 6px', opacity: 0.5 }}>›</span>}
+              {b.href ? <a href={b.href} style={{ color: T.textDim, textDecoration: 'none' }}>{b.label}</a> : <span>{b.label}</span>}
+            </span>
+          ))}
+        </nav>
+      )}
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: TOKENS.space.md }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: TOKENS.space.md, minWidth: 0 }}>
+          {icon && <span aria-hidden="true" style={{ fontSize: TOKENS.size.xl, color: T.gold }}>{icon}</span>}
+          <div style={{ minWidth: 0 }}>
+            <h1 style={{ fontFamily: TOKENS.font.heading, color: T.gold, fontSize: TOKENS.size.xl, margin: 0, letterSpacing: 2 }}>{title}</h1>
+            {subtitle && <div style={{ fontFamily: TOKENS.font.body, color: T.textMuted, fontSize: TOKENS.size.md, marginTop: 4 }}>{subtitle}</div>}
+          </div>
+          {status && <MilBadge status={status} />}
+        </div>
+        {actions && <div style={{ display: 'flex', gap: TOKENS.space.sm, flexWrap: 'wrap' }}>{actions}</div>}
       </div>
-      {actions && <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>{actions}</div>}
     </div>
   )
 }
 
-export function MilBtn({ onClick, children, variant = 'primary', size = 'md', disabled }) {
+export function MilBtn({ onClick, children, variant = 'primary', size = 'md', disabled, loading, type, icon, title, ariaLabel }) {
+  const T = TOKENS.color
   const styles = {
-    primary: { background: '#4a7c59', color: '#e8d5a3', border: 'none' },
-    secondary: { background: 'transparent', color: '#a0a090', border: '1px solid #4a7c59' },
-    danger: { background: '#8b1a1a', color: '#e8d5a3', border: 'none' },
-    info: { background: '#234b84', color: '#e8d5a3', border: 'none' }
+    primary: { background: T.primary, color: T.text, border: 'none' },
+    secondary: { background: 'transparent', color: T.textDim, border: `1px solid ${T.primary}` },
+    outline: { background: 'transparent', color: T.gold, border: `1px solid ${T.gold}` },
+    ghost: { background: 'transparent', color: T.textDim, border: `1px solid ${T.border}` },
+    danger: { background: T.danger, color: T.text, border: 'none' },
+    info: { background: T.info, color: T.text, border: 'none' }
   }
   const sizes = { sm: '6px 14px', md: '8px 20px', lg: '10px 28px' }
+  const isDisabled = disabled || loading
   return (
-    <button onClick={onClick} disabled={disabled} style={{ padding: sizes[size], borderRadius: 4, cursor: disabled ? 'not-allowed' : 'pointer', fontFamily: 'Rajdhani, sans-serif', fontWeight: 700, fontSize: 13, letterSpacing: 1, opacity: disabled ? 0.6 : 1, transition: 'opacity 0.2s', ...styles[variant] }}>
+    <button
+      type={type}
+      onClick={isDisabled ? undefined : onClick}
+      disabled={isDisabled}
+      title={title}
+      aria-label={ariaLabel}
+      aria-busy={loading || undefined}
+      className="datum-btn"
+      style={{
+        padding: sizes[size] || sizes.md,
+        borderRadius: TOKENS.radius.md,
+        cursor: isDisabled ? 'not-allowed' : 'pointer',
+        fontFamily: TOKENS.font.body,
+        fontWeight: TOKENS.weight.bold,
+        fontSize: TOKENS.size.md,
+        letterSpacing: 1,
+        opacity: isDisabled ? 0.6 : 1,
+        transition: `opacity ${TOKENS.transition.fast}, background ${TOKENS.transition.fast}, box-shadow ${TOKENS.transition.fast}`,
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 8,
+        whiteSpace: 'nowrap',
+        ...styles[variant] || styles.primary
+      }}
+    >
+      {loading ? <MilSpinner size={14} /> : icon ? <span aria-hidden="true">{icon}</span> : null}
       {children}
     </button>
   )
 }
 
 // ─── STAT CARD ────────────────────────────────────────────────────────────────
-export function StatCard({ label, value, sub, color = '#4a7c59' }) {
+export function StatCard({ label, value, sub, color = TOKENS.color.primary, icon, trend, trendDir = 'neutral', loading = false }) {
+  const T = TOKENS.color
+  const trendColor = trendDir === 'positive' ? T.success : trendDir === 'negative' ? T.dangerBright : T.textMuted
   return (
-    <div style={{ background: '#1a1f14', border: `1px solid ${color}33`, borderRadius: 6, padding: '16px 20px', borderLeft: `3px solid ${color}` }}>
-      <div style={{ fontFamily: 'Rajdhani, sans-serif', color: '#6a7a60', fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', marginBottom: 8 }}>{label}</div>
-      <div style={{ fontFamily: 'Orbitron, sans-serif', color, fontSize: 24, fontWeight: 700 }}>{value}</div>
-      {sub && <div style={{ fontFamily: 'Rajdhani, sans-serif', color: '#4a5a40', fontSize: 12, marginTop: 4 }}>{sub}</div>}
+    <div style={{ background: T.surface, border: `1px solid ${color}33`, borderRadius: TOKENS.radius.lg, padding: '16px 20px', borderLeft: `3px solid ${color}` }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div style={{ fontFamily: TOKENS.font.body, color: T.textMuted, fontSize: TOKENS.size.xs, fontWeight: TOKENS.weight.bold, letterSpacing: 1, textTransform: 'uppercase', marginBottom: 8 }}>{label}</div>
+        {icon && <span aria-hidden="true" style={{ fontSize: 16, opacity: 0.6, color }}>{icon}</span>}
+      </div>
+      <div style={{ fontFamily: TOKENS.font.heading, color, fontSize: TOKENS.size.xxl, fontWeight: TOKENS.weight.bold }}>
+        {loading ? <MilSpinner size={18} /> : (value ?? '—')}
+      </div>
+      {sub && <div style={{ fontFamily: TOKENS.font.body, color: T.textFaint, fontSize: TOKENS.size.sm, marginTop: 4 }}>{sub}</div>}
+      {trend && <div style={{ fontFamily: TOKENS.font.body, color: trendColor, fontSize: TOKENS.size.xs, marginTop: 4, fontWeight: TOKENS.weight.semibold }}>{trend}</div>}
     </div>
   )
 }

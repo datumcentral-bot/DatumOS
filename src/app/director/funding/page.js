@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { StatCard } from "@/lib/mil";
 
 function Toast({ msg, onClose }) {
   useEffect(() => { const t = setTimeout(onClose, 3000); return () => clearTimeout(t); }, [onClose]);
@@ -101,18 +102,15 @@ export default function FundingTrackerPage() {
         </div>
       </div>
 
-      {/* Stats */}
-      <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:"0.75rem", marginBottom:"1.25rem" }}>
+      {/* Stats — DATUM StatCard (Batch 3) */}
+      <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))", gap:"0.75rem", marginBottom:"1.25rem" }}>
         {[
           { label:"TOTAL FUNDING", value:`PKR ${(totalFunding/1000).toFixed(0)}K`, color:"#6b8e23" },
           { label:"RECEIVED", value:`PKR ${(totalReceived/1000).toFixed(0)}K`, color:"#4ade80" },
           { label:"PENDING", value:`PKR ${(totalPending/1000).toFixed(0)}K`, color:"#ff9500" },
           { label:"RUNWAY", value: runway != null ? `${runway} MOS` : "Pending Data", color:"#c19749" },
         ].map(s => (
-          <div key={s.label} style={{ ...S.card, textAlign:"center" }}>
-            <div style={{ fontFamily:"'Orbitron',sans-serif", fontSize:"1.3rem", color:s.color, fontWeight:800 }}>{s.value}</div>
-            <div style={{ fontSize:"0.65rem", color:"#4d584d", letterSpacing:"1px", marginTop:4 }}>{s.label}</div>
-          </div>
+          <StatCard key={s.label} label={s.label} value={s.value} color={s.color} />
         ))}
       </div>
 

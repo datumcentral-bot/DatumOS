@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { PageHeader, MilBtn } from "@/lib/mil";
 
 const PROB_LABELS = ["RARE","UNLIKELY","POSSIBLE","LIKELY","ALMOST CERTAIN"];
 const IMPACT_LABELS = ["NEGLIGIBLE","MINOR","MODERATE","MAJOR","CATASTROPHIC"];
@@ -116,18 +117,15 @@ export default function RisksPage() {
     <div style={{ fontFamily:"'Rajdhani',sans-serif", color:"#f0f2f5" }}>
       {toast && <Toast msg={toast} onClose={() => setToast(null)} />}
 
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:"1.5rem" }}>
-        <div>
-          <h1 style={{ fontFamily:"'Orbitron',sans-serif", fontSize:"1.1rem", color:"#fff", letterSpacing:"3px", margin:0 }}>⚠ RISK REGISTER</h1>
-          <p style={{ color:"#4d584d", fontSize:"0.8rem", margin:"0.25rem 0 0" }}>Risk identification, assessment, and mitigation tracking</p>
-        </div>
-        <div style={{ display:"flex", gap:"0.5rem" }}>
-          <button onClick={() => setView(view==="LIST" ? "HEATMAP" : "LIST")} style={S.btn()}>
-            {view==="LIST" ? "🗺 HEAT MAP" : "📋 LIST VIEW"}
-          </button>
-          <button onClick={() => openModal()} style={{ ...S.btn(), background:"rgba(107,142,35,0.2)" }}>+ ADD RISK</button>
-        </div>
-      </div>
+      <PageHeader
+        icon="⚠"
+        title="RISK REGISTER"
+        subtitle="Risk identification, assessment, and mitigation tracking"
+        actions={<>
+          <MilBtn variant="secondary" onClick={() => setView(view==="LIST" ? "HEATMAP" : "LIST")}>{view==="LIST" ? "🗺 HEAT MAP" : "📋 LIST VIEW"}</MilBtn>
+          <MilBtn onClick={() => openModal()}>+ ADD RISK</MilBtn>
+        </>}
+      />
 
       {/* Stats */}
       <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:"0.75rem", marginBottom:"1.25rem" }}>

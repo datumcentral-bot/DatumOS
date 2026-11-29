@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { PageHeader, MilBtn, MilBadge } from "@/lib/mil";
 
 const TYPE_ICONS = {
   task_assigned: "⊤",
@@ -85,18 +86,15 @@ export default function NotificationsPage() {
     <div style={{ fontFamily:"'Rajdhani',sans-serif", color:"#f0f2f5" }}>
       {toast && <Toast msg={toast} onClose={() => setToast(null)} />}
 
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:"1.5rem" }}>
-        <div>
-          <h1 style={{ fontFamily:"'Orbitron',sans-serif", fontSize:"1.1rem", color:"#fff", letterSpacing:"3px", margin:0 }}>🔔 NOTIFICATIONS CENTER</h1>
-          <p style={{ color:"#4d584d", fontSize:"0.8rem", margin:"0.25rem 0 0" }}>System alerts and activity notifications</p>
-        </div>
-        <div style={{ display:"flex", gap:"0.5rem", alignItems:"center" }}>
-          {unreadCount > 0 && (
-            <span style={{ background:"#ff3b30", color:"#fff", borderRadius:"50%", width:22, height:22, display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"'Orbitron',sans-serif", fontSize:"0.55rem", fontWeight:800 }}>{unreadCount}</span>
-          )}
-          <button onClick={markAllRead} style={S.btn()}>✓ MARK ALL READ</button>
-        </div>
-      </div>
+      <PageHeader
+        icon="🔔"
+        title="NOTIFICATIONS CENTER"
+        subtitle="System alerts and activity notifications"
+        actions={<>
+          {unreadCount > 0 && <MilBadge status="CRITICAL" label={`${unreadCount} unread`} />}
+          <MilBtn variant="secondary" onClick={markAllRead}>✓ MARK ALL READ</MilBtn>
+        </>}
+      />
 
       {/* Stats */}
       <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:"0.75rem", marginBottom:"1.25rem" }}>

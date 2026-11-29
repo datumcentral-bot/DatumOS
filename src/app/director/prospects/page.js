@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
+import { PageHeader, MilBtn } from "@/lib/mil";
 
 const MIL = {
   bg: "#0a0e14", panel: "rgba(13,17,23,0.95)", border: "rgba(107,142,35,0.2)",
@@ -113,16 +114,16 @@ export default function ProspectsPage() {
     <div style={{ fontFamily: MIL.font, color: MIL.text, height: "calc(100vh - 120px)", display: "flex", flexDirection: "column" }}>
       {toast && <Toast msg={toast} onClose={() => setToast(null)} />}
 
-      {/* Header */}
-      <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
-        <div style={{ fontFamily: MIL.head, fontSize: "1.2rem", color: MIL.green, letterSpacing: 3 }}>◈ CRM DATABASE</div>
-        <div style={{ marginLeft: "auto", display: "flex", gap: 8 }}>
+      {/* Header — DATUM PageHeader */}
+      <PageHeader
+        icon="◈"
+        title="CRM DATABASE"
+        subtitle="Authoritative client & prospect records"
+        actions={<>
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search..." style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(107,142,35,0.2)", borderRadius: 3, padding: "5px 10px", color: MIL.text, fontFamily: MIL.font, fontSize: "0.85rem", outline: "none", width: 180 }} />
-          <button onClick={() => { setForm(BLANK); setIsNew(true); setSelected(null); }} style={{ background: MIL.green, border: "none", borderRadius: 3, color: "#fff", padding: "5px 12px", fontFamily: MIL.head, fontSize: "0.55rem", cursor: "pointer", letterSpacing: 1 }}>
-            + NEW [Ctrl+N]
-          </button>
-        </div>
-      </div>
+          <MilBtn onClick={() => { setForm(BLANK); setIsNew(true); setSelected(null); }}>+ NEW [Ctrl+N]</MilBtn>
+        </>}
+      />
 
       <div style={{ display: "flex", gap: 16, flex: 1, overflow: "hidden" }}>
         {/* List */}

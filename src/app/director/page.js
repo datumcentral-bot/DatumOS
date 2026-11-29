@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSession } from "next-auth/react";
 import { useSocket } from "@/lib/useSocket";
+import { StatCard } from "@/lib/mil";
 import LiveToast from "@/components/LiveToast";
 
 const QUICK_ACTIONS = [
@@ -194,80 +195,25 @@ export default function DirectorDashboard() {
         </div>
       </div>
 
-      {/* KPI Grid */}
+      {/* KPI Grid — DATUM StatCard (Batch 3) */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
+          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
           gap: "1rem",
         }}
       >
         {KPIS.map((kpi) => (
-          <div
+          <StatCard
             key={kpi.label}
-            style={{
-              background: kpi.glow,
-              border: `1px solid ${kpi.border}`,
-              borderLeft: kpi.accentLeft ? `3px solid ${kpi.color}` : `1px solid ${kpi.border}`,
-              borderRadius: 4,
-              padding: "1.25rem",
-              position: "relative",
-              overflow: "hidden",
-              transition: "all 0.3s",
-            }}
-          >
-            {/* Corner brackets */}
-            <div style={{ position: "absolute", top: 0, left: 0, width: 12, height: 12, borderTop: `1px solid ${kpi.color}`, borderLeft: `1px solid ${kpi.color}`, opacity: 0.5 }} />
-            <div style={{ position: "absolute", bottom: 0, right: 0, width: 12, height: 12, borderBottom: `1px solid ${kpi.color}`, borderRight: `1px solid ${kpi.color}`, opacity: 0.5 }} />
-
-            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
-              <div>
-                <p
-                  style={{
-                    fontFamily: "'Orbitron', sans-serif",
-                    fontSize: "0.6rem",
-                    fontWeight: 700,
-                    color: "#94a3b8",
-                    letterSpacing: "2px",
-                    textTransform: "uppercase",
-                    marginBottom: 8,
-                  }}
-                >
-                  {kpi.label}
-                </p>
-                <p
-                  style={{
-                    fontFamily: "'Orbitron', sans-serif",
-                    fontSize: "2rem",
-                    fontWeight: 800,
-                    color: kpi.color,
-                    lineHeight: 1,
-                    marginBottom: 8,
-                  }}
-                >
-                  {loading ? (
-                    <span style={{ fontSize: "1rem", color: "#4d584d" }}>LOADING...</span>
-                  ) : (
-                    kpi.value
-                  )}
-                </p>
-                <p
-                  style={{
-                    fontFamily: "'Rajdhani', sans-serif",
-                    fontSize: "0.65rem",
-                    fontWeight: 600,
-                    letterSpacing: "0.5px",
-                    color:
-                      kpi.trendDir === "positive" ? "#28a745" :
-                      kpi.trendDir === "negative" ? "#ff3b30" : "#94a3b8",
-                  }}
-                >
-                  {kpi.trend}
-                </p>
-              </div>
-              <span style={{ fontSize: "1.4rem", color: kpi.color, opacity: 0.6 }}>{kpi.icon}</span>
-            </div>
-          </div>
+            label={kpi.label}
+            value={kpi.value}
+            color={kpi.color}
+            icon={kpi.icon}
+            trend={kpi.trend}
+            trendDir={kpi.trendDir}
+            loading={loading}
+          />
         ))}
       </div>
 

@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { PageHeader, MilBtn } from '@/lib/mil';
 
 const STATUS_COLORS = { ACTIVE: '#6bcb77', PAUSED: '#ffd166', DRAFT: '#888' };
 
@@ -44,13 +45,12 @@ export default function AutomationsPage() {
     <div style={{ padding: 24, background: 'var(--bg-dark)', minHeight: '100vh' }}>
       {toast && <div style={{ position: 'fixed', top: 20, right: 20, background: '#6bcb77', color: '#000', padding: '10px 20px', borderRadius: 6, zIndex: 9999, fontFamily: 'Rajdhani', fontWeight: 700 }}>✓ {toast}</div>}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-        <div>
-          <h1 style={{ fontFamily: 'Orbitron', fontSize: 20, color: 'var(--primary-bright)', margin: 0 }}>AUTOMATIONS</h1>
-          <p style={{ fontFamily: 'Rajdhani', color: '#888', margin: '4px 0 0', fontSize: 13 }}>Workflow automation — trigger → action sequences</p>
-        </div>
-        <button style={{ padding: '10px 20px', background: 'var(--primary-glow)', color: '#000', border: 'none', borderRadius: 6, fontFamily: 'Orbitron', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>+ NEW AUTOMATION</button>
-      </div>
+      <PageHeader
+        icon="⚡"
+        title="AUTOMATIONS"
+        subtitle="Workflow automation — trigger → action sequences"
+        actions={<MilBtn type="button" onClick={() => {}}>+ NEW AUTOMATION</MilBtn>}
+      />
 
       {/* Templates */}
       <div style={{ marginBottom: 32 }}>

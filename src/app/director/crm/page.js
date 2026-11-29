@@ -6,6 +6,7 @@ import { useSocket } from "@/lib/useSocket";
 import LiveToast from "@/components/LiveToast";
 import OnlineUsers from "@/components/OnlineUsers";
 import { KanbanBoard } from "./KanbanBoard";
+import { PageHeader, StatCard, MilBtn } from "@/lib/mil";
 
 const STAGES = ["TO_CONTACT", "CONTACTED", "MEETING_BOOKED", "PROPOSAL_SENT", "WON"];
 const STAGE_LABELS = {
@@ -111,19 +112,18 @@ export default function CrmPage() {
           {toast.msg}
         </div>
       )}
-      <div style={S.header}>
-        <div>
-          <h1 style={S.title}>⬡ CRM PIPELINE</h1>
-          <p style={S.sub}>LEAD MANAGEMENT · PIPELINE TRACKING · OUTREACH CONTROL</p>
-        </div>
-        <button style={S.btn} onClick={openNew}>+ NEW LEAD</button>
-      </div>
-      <div style={S.stats}>
-        <div style={S.stat}><p style={S.statVal}>{leads.length}</p><p style={S.statLbl}>Total Leads</p></div>
-        <div style={S.stat}><p style={S.statVal}>{byStage.PROPOSAL_SENT || 0}</p><p style={S.statLbl}>Proposals Sent</p></div>
-        <div style={S.stat}><p style={S.statVal}>{byStage.WON || 0}</p><p style={S.statLbl}>Won</p></div>
-        <div style={S.stat}><p style={{ ...S.statVal, fontSize: "1rem" }}>{fmt(totalValue)}</p><p style={S.statLbl}>Pipeline Value</p></div>
-        <div style={S.stat}><p style={{ ...S.statVal, fontSize: "1rem", color: "#7bbf4f" }}>{fmt(wonValue)}</p><p style={S.statLbl}>Won Value</p></div>
+      <PageHeader
+        icon="⬡"
+        title="CRM PIPELINE"
+        subtitle="LEAD MANAGEMENT · PIPELINE TRACKING · OUTREACH CONTROL"
+        actions={<MilBtn onClick={openNew}>+ NEW LEAD</MilBtn>}
+      />
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(170px,1fr))", gap: 10, marginBottom: 16 }}>
+        <StatCard label="Total Leads" value={leads.length} color="#4a7c59" />
+        <StatCard label="Proposals Sent" value={byStage.PROPOSAL_SENT || 0} color="#8b6914" />
+        <StatCard label="Won" value={byStage.WON || 0} color="#4a7c59" />
+        <StatCard label="Pipeline Value" value={fmt(totalValue)} color="#c8a84b" />
+        <StatCard label="Won Value" value={fmt(wonValue)} color="#7bbf4f" />
       </div>
       {loading ? (
         <div style={{ color: "#6b7a5a", textAlign: "center", padding: 60, fontFamily: "'Orbitron', sans-serif", fontSize: "0.8rem", letterSpacing: 2 }}>LOADING PIPELINE...</div>

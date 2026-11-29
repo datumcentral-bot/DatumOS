@@ -54,6 +54,50 @@
   /* Layout */
   --sidebar-width:  270px;
   --header-height:  70px;
+
+  /* ── DATUM DESIGN TOKENS (Batch 1 — additive, mirrors mil.js TOKENS) ──
+     These are the canonical brand values already used inline across the app.
+     Do not change without updating src/lib/mil.js to match. */
+  --datum-bg:          #1a1f14;
+  --datum-bg-deep:     #0d1108;
+  --datum-surface:     #1a1f14;
+  --datum-surface-hov: #1e2418;
+  --datum-border:      #2a3020;
+  --datum-primary:     #4a7c59;
+  --datum-primary-dim: #556b2f;
+  --datum-primary-bright: #a2d033;
+  --datum-gold:        #c8a84b;
+  --datum-gold-bright: #d4a853;
+  --datum-text:        #e8d5a3;
+  --datum-text-dim:    #a0a090;
+  --datum-text-muted:  #6a7a60;
+  --datum-text-faint:  #4a5a40;
+  --datum-danger:      #8b1a1a;
+  --datum-danger-bright: #c0392b;
+  --datum-warning:     #8b6914;
+  --datum-info:        #234b84;
+  --datum-success:     #4a7c59;
+
+  --datum-font-heading: 'Orbitron', sans-serif;
+  --datum-font-body:    'Rajdhani', sans-serif;
+  --datum-font-data:    'Inter', sans-serif;
+
+  --datum-size-xs: 11px;  --datum-size-sm: 12px; --datum-size-md: 13px;
+  --datum-size-base: 14px; --datum-size-lg: 16px; --datum-size-xl: 20px;
+  --datum-size-xxl: 24px; --datum-size-display: 32px;
+
+  --datum-space-xs: 4px;  --datum-space-sm: 8px;  --datum-space-md: 12px;
+  --datum-space-lg: 16px; --datum-space-xl: 24px; --datum-space-xxl: 32px;
+
+  --datum-radius-sm: 2px; --datum-radius-md: 4px; --datum-radius-lg: 6px;
+
+  --datum-shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --datum-shadow-md: 0 4px 12px rgba(0,0,0,0.5);
+  --datum-shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+
+  --datum-transition-fast: 0.15s ease;
+  --datum-transition-base: 0.2s ease;
+  --datum-transition-slow: 0.3s ease;
 }
 
 /* ── RESET & BASE ── */
@@ -1006,6 +1050,45 @@ h1, h2, h3, .font-orbitron {
 
 .border-olive  { border-color: var(--border-dim); }
 .border-active { border-color: var(--border-active); }
+
+/* ── ACCESSIBILITY (Batch 9) ── */
+/* Global visible focus for keyboard users (all interactive elements) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--datum-primary-bright, #a2d033);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── DATUM BUTTON (Batch 2 — focus/hover/active states) ── */
+.datum-btn:focus-visible {
+  outline: 3px solid var(--datum-primary-bright, #a2d033);
+  outline-offset: 2px;
+}
+.datum-btn:hover:not(:disabled) {
+  box-shadow: var(--datum-shadow-sm);
+  filter: brightness(1.08);
+}
+.datum-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  filter: brightness(0.95);
+}
 
 /* ── NEXT.JS OVERRIDES ── */
 #__next { height: 100%; }

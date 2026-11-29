@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { PageHeader, StatCard, MilBtn } from "@/lib/mil";
 
 export default function SocialLibraryPage() {
   const [posts, setPosts] = useState([]);
@@ -73,33 +74,25 @@ export default function SocialLibraryPage() {
     <div style={{ fontFamily:"'Rajdhani',sans-serif", color:"#f0f2f5" }}>
       {toast && <Toast msg={toast} onClose={() => setToast(null)} />}
 
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:"1.5rem" }}>
-        <div>
-          <h1 style={{ fontFamily:"'Orbitron',sans-serif", fontSize:"1.1rem", color:"#fff", letterSpacing:"3px", margin:0 }}>◈ SOCIAL LIBRARY</h1>
-          <p style={{ color:"#4d584d", fontSize:"0.8rem", margin:"0.25rem 0 0" }}>Content posts organized by platform</p>
-        </div>
-        <div style={{ display:"flex", gap:"0.5rem" }}>
-          <button onClick={() => setView(view === "GRID" ? "CALENDAR" : "GRID")} style={S.btn()}>
-            {view === "GRID" ? "📅 CALENDAR" : "⊞ GRID"}
-          </button>
-          <button onClick={() => { setForm({ platform:"LINKEDIN", title:"", content:"", status:"DRAFT", scheduledDate:"" }); setShowModal(true); }} style={{ ...S.btn(), background:"rgba(107,142,35,0.2)" }}>
-            + NEW POST
-          </button>
-        </div>
-      </div>
+      <PageHeader
+        icon="◈"
+        title="SOCIAL LIBRARY"
+        subtitle="Content posts organized by platform"
+        actions={<>
+          <MilBtn variant="secondary" onClick={() => setView(view === "GRID" ? "CALENDAR" : "GRID")}>{view === "GRID" ? "📅 CALENDAR" : "⊞ GRID"}</MilBtn>
+          <MilBtn onClick={() => { setForm({ platform:"LINKEDIN", title:"", content:"", status:"DRAFT", scheduledDate:"" }); setShowModal(true); }}>+ NEW POST</MilBtn>
+        </>}
+      />
 
-      {/* Stats */}
-      <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:"0.75rem", marginBottom:"1.25rem" }}>
+      {/* Stats — DATUM StatCard */}
+      <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))", gap:"0.75rem", marginBottom:"1.25rem" }}>
         {[
           { label:"TOTAL POSTS", value:posts.length, color:"#6b8e23" },
           { label:"PUBLISHED", value:posts.filter(p=>p.status==="PUBLISHED").length, color:"#4ade80" },
           { label:"DRAFTS", value:posts.filter(p=>p.status==="DRAFT").length, color:"#ff9500" },
           { label:"SCHEDULED", value:posts.filter(p=>p.scheduledDate).length, color:"#c19749" },
         ].map(s => (
-          <div key={s.label} style={{ ...S.card, textAlign:"center" }}>
-            <div style={{ fontFamily:"'Orbitron',sans-serif", fontSize:"1.4rem", color:s.color, fontWeight:800 }}>{s.value}</div>
-            <div style={{ fontSize:"0.65rem", color:"#4d584d", letterSpacing:"1px", marginTop:4 }}>{s.label}</div>
-          </div>
+          <StatCard key={s.label} label={s.label} value={s.value} color={s.color} />
         ))}
       </div>
 

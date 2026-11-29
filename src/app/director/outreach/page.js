@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { PageHeader, MilBtn } from "@/lib/mil";
 
 const SEQUENCES = [
   {
@@ -74,13 +75,12 @@ export default function OutreachPage() {
     <div style={{ fontFamily:"'Rajdhani',sans-serif", color:"#f0f2f5" }}>
       {toast && <Toast msg={toast} onClose={() => setToast(null)} />}
 
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:"1.5rem" }}>
-        <div>
-          <h1 style={{ fontFamily:"'Orbitron',sans-serif", fontSize:"1.1rem", color:"#fff", letterSpacing:"3px", margin:0 }}>✉ OUTREACH SEQUENCES</h1>
-          <p style={{ color:"#4d584d", fontSize:"0.8rem", margin:"0.25rem 0 0" }}>Email & LinkedIn sequence templates with variable substitution</p>
-        </div>
-        <button onClick={copyAll} style={{ ...S.btn(), background:"rgba(107,142,35,0.2)" }}>📋 COPY ALL STEPS</button>
-      </div>
+      <PageHeader
+        icon="✉"
+        title="OUTREACH SEQUENCES"
+        subtitle="Email & LinkedIn sequence templates with variable substitution"
+        actions={<MilBtn variant="secondary" onClick={copyAll}>📋 COPY ALL STEPS</MilBtn>}
+      />
 
       {/* Variable Preview */}
       <div style={{ ...S.card, marginBottom:"1.25rem", background:"rgba(193,151,73,0.05)", borderColor:"rgba(193,151,73,0.2)" }}>

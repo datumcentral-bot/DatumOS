@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import { PageHeader, MilBtn } from "@/lib/mil";
 
 const COLUMNS = [
   { id: "TODO",        label: "TO DO",       color: "#94a3b8" },
@@ -140,24 +141,13 @@ export default function WorkspacePage() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", height: "100%" }}>
-      {/* Header */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingBottom: "1rem", borderBottom: "1px solid rgba(107,142,35,0.15)" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-          <div style={{ width: 40, height: 40, borderRadius: 4, background: "rgba(107,142,35,0.12)", border: "1px solid rgba(107,142,35,0.3)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.2rem", color: "#6b8e23" }}>
-            ⬡
-          </div>
-          <div>
-            <h1 style={{ fontFamily: "'Orbitron', sans-serif", fontSize: "0.95rem", fontWeight: 700, color: "#fff", letterSpacing: "2px", textTransform: "uppercase" }}>Task Board</h1>
-            <p style={{ fontSize: "0.75rem", color: "#94a3b8", marginTop: 2 }}>BIM Delivery Kanban — Drag to update status</p>
-          </div>
-        </div>
-        <button
-          onClick={() => setShowForm(true)}
-          style={{ background: "rgba(107,142,35,0.12)", border: "1px solid rgba(107,142,35,0.3)", borderRadius: 2, color: "#fff", padding: "0.45rem 1rem", fontFamily: "'Orbitron', sans-serif", fontSize: "0.65rem", fontWeight: 700, letterSpacing: "1.5px", cursor: "pointer", textTransform: "uppercase" }}
-        >
-          + NEW TASK
-        </button>
-      </div>
+      {/* Header — DATUM PageHeader */}
+      <PageHeader
+        icon="⬡"
+        title="TASK BOARD"
+        subtitle="BIM Delivery Kanban — Drag to update status"
+        actions={<MilBtn onClick={() => setShowForm(true)}>+ NEW TASK</MilBtn>}
+      />
 
       {/* Stats */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1rem" }}>

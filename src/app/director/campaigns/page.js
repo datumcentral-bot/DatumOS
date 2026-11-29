@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { PageHeader, StatCard, MilBtn } from '@/lib/mil';
 
 const STATUS_COLORS = { DRAFT: '#888', ACTIVE: '#6bcb77', COMPLETED: '#4a9eff', PAUSED: '#ffd166' };
 
@@ -49,29 +50,22 @@ export default function CampaignsPage() {
     <div style={{ padding: 24, background: 'var(--bg-dark)', minHeight: '100vh' }}>
       {toast && <div style={{ position: 'fixed', top: 20, right: 20, background: '#6bcb77', color: '#000', padding: '10px 20px', borderRadius: 6, zIndex: 9999, fontFamily: 'Rajdhani', fontWeight: 700 }}>✓ {toast}</div>}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-        <div>
-          <h1 style={{ fontFamily: 'Orbitron', fontSize: 20, color: 'var(--primary-bright)', margin: 0 }}>CAMPAIGNS</h1>
-          <p style={{ fontFamily: 'Rajdhani', color: '#888', margin: '4px 0 0', fontSize: 13 }}>Email marketing & outreach campaigns</p>
-        </div>
-        <button onClick={() => { setEditing(null); setForm({ name: '', subject: '', body: '', status: 'DRAFT', targetAudience: '' }); setShowModal(true); }} style={{
-          padding: '10px 20px', background: 'var(--primary-glow)', color: '#000', border: 'none',
-          borderRadius: 6, fontFamily: 'Orbitron', fontSize: 11, fontWeight: 700, cursor: 'pointer',
-        }}>+ NEW CAMPAIGN</button>
-      </div>
+      <PageHeader
+        icon="📣"
+        title="CAMPAIGNS"
+        subtitle="Email marketing & outreach campaigns"
+        actions={<MilBtn onClick={() => { setEditing(null); setForm({ name: '', subject: '', body: '', status: 'DRAFT', targetAudience: '' }); setShowModal(true); }}>+ NEW CAMPAIGN</MilBtn>}
+      />
 
-      {/* Stats Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 24 }}>
+      {/* Stats Row — DATUM StatCard */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 16, marginBottom: 24 }}>
         {[
           { label: 'TOTAL CAMPAIGNS', value: campaigns.length, color: '#4a9eff' },
           { label: 'TOTAL SENT', value: totalSent.toLocaleString(), color: '#6bcb77' },
           { label: 'AVG OPEN RATE', value: `${avgOpenRate}%`, color: '#ffd166' },
           { label: 'ACTIVE', value: campaigns.filter(c => c.status === 'ACTIVE').length, color: '#a78bfa' },
         ].map(({ label, value, color }) => (
-          <div key={label} style={{ background: 'var(--bg-panel)', border: `1px solid ${color}33`, borderRadius: 8, padding: '16px 20px', borderLeft: `3px solid ${color}` }}>
-            <div style={{ fontSize: 10, color: '#666', fontFamily: 'Orbitron', letterSpacing: 1, marginBottom: 6 }}>{label}</div>
-            <div style={{ fontSize: 24, fontFamily: 'Orbitron', color, fontWeight: 700 }}>{value}</div>
-          </div>
+          <StatCard key={label} label={label} value={value} color={color} />
         ))}
       </div>
 

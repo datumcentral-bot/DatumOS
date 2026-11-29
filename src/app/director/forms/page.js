@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { PageHeader, StatCard, MilBtn } from '@/lib/mil';
 
 export default function FormsPage() {
   const [forms, setForms] = useState([]);
@@ -31,25 +32,21 @@ export default function FormsPage() {
     <div style={{ padding: 24, background: 'var(--bg-dark)', minHeight: '100vh' }}>
       {toast && <div style={{ position: 'fixed', top: 20, right: 20, background: '#6bcb77', color: '#000', padding: '10px 20px', borderRadius: 6, zIndex: 9999, fontFamily: 'Rajdhani', fontWeight: 700 }}>✓ {toast}</div>}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-        <div>
-          <h1 style={{ fontFamily: 'Orbitron', fontSize: 20, color: 'var(--primary-bright)', margin: 0 }}>FORMS & SURVEYS</h1>
-          <p style={{ fontFamily: 'Rajdhani', color: '#888', margin: '4px 0 0', fontSize: 13 }}>Client intake forms, assessments, and surveys</p>
-        </div>
-        <button style={{ padding: '10px 20px', background: 'var(--primary-glow)', color: '#000', border: 'none', borderRadius: 6, fontFamily: 'Orbitron', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>+ NEW FORM</button>
-      </div>
+      <PageHeader
+        icon="📋"
+        title="FORMS & SURVEYS"
+        subtitle="Client intake forms, assessments, and surveys"
+        actions={<MilBtn type="button" onClick={() => {}}>+ NEW FORM</MilBtn>}
+      />
 
-      {/* Stats */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, marginBottom: 24 }}>
+      {/* Stats — DATUM StatCard */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 16, marginBottom: 24 }}>
         {[
           { label: 'TOTAL FORMS', value: forms.length, color: '#4a9eff' },
           { label: 'TOTAL SUBMISSIONS', value: totalSubmissions, color: '#6bcb77' },
           { label: 'ACTIVE FORMS', value: forms.filter(f => f.status === 'ACTIVE').length, color: '#ffd166' },
         ].map(({ label, value, color }) => (
-          <div key={label} style={{ background: 'var(--bg-panel)', border: `1px solid ${color}33`, borderRadius: 8, padding: '16px 20px', borderLeft: `3px solid ${color}` }}>
-            <div style={{ fontSize: 10, color: '#666', fontFamily: 'Orbitron', letterSpacing: 1, marginBottom: 6 }}>{label}</div>
-            <div style={{ fontSize: 28, fontFamily: 'Orbitron', color, fontWeight: 700 }}>{value}</div>
-          </div>
+          <StatCard key={label} label={label} value={value} color={color} />
         ))}
       </div>
 
